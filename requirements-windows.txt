@@ -1,0 +1,6 @@
+# Minimal dependencies for Windows passive match recording & frame capture (v1)
+numpy>=1.26
+Pillow>=10.0
+mss>=9.0
+windows-capture>=1.5.0; sys_platform == "win32"
+dxcam>=0.0.5; sys_platform == "win32"
