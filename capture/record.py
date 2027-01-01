@@ -564,7 +564,17 @@ def main():
     ap.add_argument("--frames", action="store_true", help="keep small JPEGs (live: one per stage; vod: one a minute). "
                     "With --window the JPEG is the whole window: make the video full screen")
     ap.add_argument("--set", default="TFTSet19")
+    _win_hook = None
+    if (HERE / "win_recorder.py").exists():
+        try:
+            import win_recorder as _win_hook
+            _win_hook.add_cli_args(ap)
+        except ImportError as exc:
+            if any(f in sys.argv for f in ("--record-mp4", "--record-frames", "--wait-for-game")):
+                raise SystemExit(f"Missing Windows capture dependencies ({exc}); install requirements-windows.txt")
     a = ap.parse_args()
+    if _win_hook is not None and _win_hook.maybe_run_cli(a):
+        return
     masks = [tuple(float(x) for x in m.split(",")) for m in a.mask]
     if a.replay:
         out = Path(a.replay).resolve().parent

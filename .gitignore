@@ -26,6 +26,9 @@
 
 # build outputs, local state, secrets
 /capture/tftcap
+.venv/
+samples/
+layout.json
 __pycache__/
 *.pyc
 .DS_Store
